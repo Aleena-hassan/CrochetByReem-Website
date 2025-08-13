@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Collection — Crochet Catalogue</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div><img class="logo" src="images/logo.jpeg" alt="logo" /></div>
+          <div>
+            <h1>Croch-etByReem</h1>
+            <p>Loops of Love-Handmade with ♥</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          onclick="document.querySelector('.nav').classList.toggle('show')"
+        ></button>
+
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="spread2.html">Collection</a>
+          <a href="Details.html">Detail</a>
+        </nav>
+      </header>
+
+      <main>
+        <h2
+          style="
+            font-family: var(--serif);
+            color: var(--mehroon);
+            margin: 6px 0 18px;
+          "
+        >
+          Collection
+        </h2>
+
+        <section class="product-grid" id="productGrid">
+          <!-- product cards will be rendered by JS for easy dynamic linking -->
+        </section>
+
+        <div
+          style="
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
+          <div>
+            <small style="color: var(--muted)"
+              >Limited stock — pieces handcrafted per order</small
+            >
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="contact">
+          <strong>Contact:</strong> aleenahassaniqbal@gmail.com
+        </div>
+        <div class="meta"><small>Page 3 • Collection</small></div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Updated product list with 8 items
+      const products = [
+        {
+          id: 'bear',
+          title: 'CuddleCub Luxe',
+          price: 900,
+          short: 'Hand-stitched with love, soft and cuddly.',
+          images: ['images/bear.jpeg', 'images/bear.jpeg'],
+          description:
+            'This adorable crochet bear is perfect for gifting or cuddling. Made with ultra-soft yarn and attention to detail.',
+          details: {
+            Dimensions: '30 cm height',
+            Material: 'Premium acrylic yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        {
+          id: 'pink-butterfly',
+          title: 'Rosé Flutter',
+          price: 300,
+          short: 'Delicate wings with a feminine touch.',
+          images: ['images/pinkbutterfly.jpeg', 'images/pink-butterfly2.jpg'],
+          description:
+            'Beautifully crafted pink butterfly crochet decoration with intricate wing details. Great for home or gifts.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'blue-butterfly',
+          title: 'Sapphire Flutter',
+          price: 300,
+          short: 'Vibrant blue tones with graceful design.',
+          images: ['images/blue butter.jpeg'],
+          description:
+            'Stunning blue butterfly crochet piece, ideal as a decorative item or accessory.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'bouquet',
+          title: 'Everbloom Luxe',
+          price: 4000,
+          short: 'A charming bouquet of crochet flowers.',
+          images: [
+            'images/WhatsApp Image 2025-08-12 at 6.20.06 AM.jpeg',
+            'images/bouquet2.jpg',
+            'images/bouquet3.jpg',
+          ],
+          description:
+            'A beautiful bouquet of handcrafted crochet flowers that never wilt. Perfect for home décor or gifts.',
+          details: {
+            Dimensions: '25 cm height',
+            Material: 'Cotton & acrylic yarn',
+            Care: 'Dust with soft cloth',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        {
+          id: 'big-blue-butterfly',
+          title: 'Royal Azure',
+          price: 400,
+          short: 'Large, striking blue butterfly with bold patterns.',
+          images: ['images/Blue butterfly.jpeg'],
+          description:
+            'Eye-catching large blue butterfly crochet art piece, perfect for wall decor or statement gifts.',
+          details: {
+            Dimensions: '40 cm wingspan',
+            Material: 'Cotton yarn',
+            Care: 'Hand wash recommended',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        {
+          id: 'green-butterfly',
+          title: 'Emerald Flutter',
+          price: 500,
+          short: 'Fresh green tones with delicate design.',
+          images: ['images/bouquet7.jpeg'],
+          description:
+            'Handmade green butterfly crochet item, perfect to brighten up any space.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'purple-butterfly',
+          title: 'Lavender Luxe',
+          price: 300,
+          short: 'Elegant purple shades with intricate crochet.',
+          images: ['images/purple butterfly.jpeg'],
+          description:
+            'Delicately crocheted purple butterfly, a charming addition to your collection or gifts.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'lavender-heart',
+          title: 'Lavender Heart',
+          price: 250,
+          short: 'Soft lavender heart symbolizing love and calm.',
+          images: ['images/purpleheat (1).jpeg', 'images/purpleheat (2).jpeg'],
+          description:
+            'A beautifully crocheted lavender heart, perfect as a gift or decorative piece to add warmth to any space.',
+          details: {
+            Dimensions: '12 cm width',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'red-heart',
+          title: 'Scarlet Heart',
+          price: 250,
+          short: 'Bold red heart for timeless expressions of love.',
+          images: ['images/red hearty.jpeg'],
+          description:
+            'Handcrafted bright red crochet heart, ideal for anniversaries, Valentine’s Day, or heartfelt décor.',
+          details: {
+            Dimensions: '12 cm width',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'pink-heart',
+          title: 'Blush Heart',
+          price: 250,
+          short: 'Charming pink heart with a soft touch.',
+          images: ['images/pink heart.jpeg'],
+          description:
+            'Sweet pink crochet heart, perfect for gifting to someone special or for cute room décor.',
+          details: {
+            Dimensions: '12 cm width',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+
+        // --- New Products ---
+        {
+          id: 'rose-aesthetics',
+          title: 'Rose Crochet Aesthetics',
+          price: 700,
+          short: 'Elegant crochet rose with timeless charm.',
+          images: ['images/Rose Crochet Aesthetics.jpeg'],
+          description:
+            'A handcrafted crochet rose with intricate detailing, perfect for décor, photography props, or heartfelt gifts.',
+          details: {
+            Dimensions: '15 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'forever-rose',
+          title: 'Forever Rose',
+          price: 700,
+          short: 'A bloom that never fades.',
+          images: ['images/Crochet rose forever flower.jpeg'],
+          description:
+            'A beautiful everlasting crochet rose, perfect for anniversaries, Valentine’s Day, or as a keepsake.',
+          details: {
+            Dimensions: '18 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'crochet-bookmark',
+          title: 'Bloom Bookmark',
+          price: 250,
+          short: 'A floral bookmark for book lovers.',
+          images: [
+            'images/Handmade Crocheted Heart Bookmark - Cute & Unique Gift for Book Lovers.jpeg',
+          ],
+          description:
+            'A charming crochet bookmark adorned with a tiny flower, adding beauty to every page you turn.',
+          details: {
+            Dimensions: '20 cm length',
+            Material: 'Cotton yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'rose-bloom',
+          title: 'Classic Crochet Rose',
+          price: 1500,
+          short: 'Handcrafted bloom for everlasting beauty.',
+          images: ['images/crochet rose 🌹.jpeg'],
+          description:
+            'A lovely handcrafted crochet rose, adding a romantic touch to your home décor or gifts.',
+          details: {
+            Dimensions: '15 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        {
+          id: 'flower-garland',
+          title: 'Floral Garland',
+          price: 600,
+          short: 'String of delicate crochet flowers.',
+          images: ['images/Crochet Flower Garland _ Free Crochet Pattern.jpeg'],
+          description:
+            'A beautiful handmade crochet flower garland to decorate your walls, parties, or nursery with charm.',
+          details: {
+            Dimensions: '2 meters length',
+            Material: 'Cotton yarn',
+            Care: 'Dust with soft cloth',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        {
+          id: 'single-rose',
+          title: 'Single Stem Crochet Rose',
+          price: 800,
+          short: 'Minimalist beauty in one stem.',
+          images: ['images/Crochet rose.jpeg'],
+          description:
+            'A single handcrafted crochet rose, perfect for adding a subtle, elegant touch to any space.',
+          details: {
+            Dimensions: '18 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+      ];
+
+      // Render product cards dynamically
+      const grid = document.getElementById('productGrid');
+      products.forEach((p) => {
+        const card = document.createElement('div');
+        card.className = 'product';
+        card.dataset.id = p.id;
+        // inner HTML keeps structure consistent with your styles
+        card.innerHTML = `
+        <div class="thumb">
+          <img src="${p.images[0]}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div class="meta">
+          <h4>${p.title}</h4>
+          <p>${p.short}</p>
+          <div style="margin-top:10px;display:flex;gap:10px;align-items:center;">
+            <div class="price">Rs ${p.price}</div>
+
+            <button class="btn view-btn" data-id="${p.id}">View Product</button>
+          </div>
+        </div>
+      `;
+        grid.appendChild(card);
+      });
+
+      // Delegate clicks for "View Product"
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.view-btn');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        // use query param to pass id to product.html
+        window.location.href = `product.html?id=${encodeURIComponent(id)}`;
+      });
+
+      // Optional: keyboard navigation (left/right) is handled by script.js
+    </script>
+  </body>
+</html>

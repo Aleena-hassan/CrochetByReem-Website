@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product — Cozy Crochet</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Small product-page specific overrides */
+      .product-page {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 28px;
+        align-items: start;
+        margin-top: 6px;
+      }
+      .gallery {
+        background: var(--paper);
+        border-radius: 10px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        animation: fadeInUp 0.7s ease forwards;
+      }
+      .hero-img {
+        width: 100%;
+        height: 460px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        transition: transform 0.4s ease, box-shadow 0.3s ease;
+      }
+      .hero-img:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+      }
+      .thumb-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .thumb-row img {
+        width: 84px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+      .thumb-row img.active {
+        border-color: var(--mehroon);
+        transform: translateY(-4px);
+      }
+
+      .product-aside {
+        background: linear-gradient(0deg, rgba(123, 30, 45, 0.02), transparent);
+        border-radius: 10px;
+        padding: 18px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+        animation: fadeInUp 0.9s ease forwards;
+      }
+      .price-big {
+        font-size: 24px;
+        color: var(--mehroon);
+        font-weight: 800;
+      }
+      .meta-list {
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .accordion {
+        margin-top: 14px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+      .acc-item {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        background: var(--paper);
+      }
+      .acc-header {
+        padding: 12px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--mehroon);
+        transition: background 0.2s ease;
+      }
+      .acc-body {
+        padding: 12px 14px;
+        color: var(--muted);
+        display: none;
+      }
+      .acc-item.open .acc-body {
+        display: block;
+        animation: fadeInUp 0.35s ease;
+      }
+      .acc-item.open .acc-header {
+        background: linear-gradient(
+          90deg,
+          rgba(123, 30, 45, 0.03),
+          transparent
+        );
+      }
+      @media (max-width: 900px) {
+        .product-page {
+          grid-template-columns: 1fr;
+        }
+        .hero-img {
+          height: 360px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div><img class="logo" src="images/logo.jpeg" alt="logo" /></div>
+          <div>
+            <h1>Croch-etByReem</h1>
+            <p>Loops of Love-Handmade with ♥</p>
+          </div>
+        </div>
+        <button
+          class="menu-toggle"
+          onclick="document.querySelector('.nav').classList.toggle('show')"
+        >
+          ☰
+        </button>
+
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="spread2.html">Collection</a>
+          <a href="Details.html">Detail</a>
+        </nav>
+      </header>
+
+      <main>
+        <div id="productContainer">
+          <!-- content injected by JS -->
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="contact"><strong>WhatsApp:</strong> +92 331 4773939</div>
+        <div class="meta">
+          <small id="pageMeta">Product • Cozy Crochet</small>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      // Updated product data according to first products list
+      const productData = {
+        bear: {
+          id: 'bear',
+          title: 'CuddleCub Luxe',
+          price: 900,
+          images: ['images/bear.jpeg', 'images/bear.jpeg'],
+          description:
+            'This adorable crochet bear is perfect for gifting or cuddling. Made with ultra-soft yarn and attention to detail.',
+          details: {
+            Dimensions: '30 cm height',
+            Material: 'Premium acrylic yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        'pink-butterfly': {
+          id: 'pink-butterfly',
+          title: 'Rosé Flutter',
+          price: 300,
+          images: ['images/pinkbutterfly.jpeg', 'images/pink-butterfly2.jpg'],
+          description:
+            'Beautifully crafted pink butterfly crochet decoration with intricate wing details. Great for home or gifts.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'blue-butterfly': {
+          id: 'blue-butterfly',
+          title: 'Sapphire Flutter',
+          price: 300,
+          images: ['images/blue butter.jpeg'],
+          description:
+            'Stunning blue butterfly crochet piece, ideal as a decorative item or accessory.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        bouquet: {
+          id: 'bouquet',
+          title: 'Everbloom Luxe',
+          price: 4000,
+          images: [
+            'images/WhatsApp Image 2025-08-12 at 6.20.06 AM.jpeg',
+            'images/bouquet2.jpg',
+            'images/bouquet3.jpg',
+          ],
+          description:
+            'A beautiful bouquet of handcrafted crochet flowers that never wilt. Perfect for home décor or gifts.',
+          details: {
+            Dimensions: '25 cm height',
+            Material: 'Cotton & acrylic yarn',
+            Care: 'Dust with soft cloth',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        'big-blue-butterfly': {
+          id: 'big-blue-butterfly',
+          title: 'Royal Azure',
+          price: 400,
+          images: ['images/Blue butterfly.jpeg'],
+          description:
+            'Large, striking blue butterfly with bold patterns. Perfect for wall décor or statement gifts.',
+          details: {
+            Dimensions: '40 cm wingspan',
+            Material: 'Cotton yarn',
+            Care: 'Hand wash recommended',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        'green-butterfly': {
+          id: 'green-butterfly',
+          title: 'Emerald Flutter',
+          price: 500,
+          images: ['images/bouquet7.jpeg'],
+          description:
+            'Handmade green butterfly crochet item, perfect to brighten up any space.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'purple-butterfly': {
+          id: 'purple-butterfly',
+          title: 'Lavender Luxe',
+          price: 300,
+          images: ['images/purple butterfly.jpeg'],
+          description:
+            'Delicately crocheted purple butterfly, a charming addition to your collection or gifts.',
+          details: {
+            Dimensions: '20 cm wingspan',
+            Material: 'Cotton blend yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'lavender-heart': {
+          id: 'lavender-heart',
+          title: 'Lavender Heart',
+          price: 250,
+          images: ['images/purpleheat (1).jpeg', 'images/purpleheat (2).jpeg'],
+          description:
+            'A beautifully crocheted lavender heart, perfect as a gift or decorative piece to add warmth to any space.',
+          details: {
+            Dimensions: '12 cm width',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'red-heart': {
+          id: 'red-heart',
+          title: 'Scarlet Heart',
+          price: 250,
+          images: ['images/red hearty.jpeg'],
+          description:
+            'Handcrafted bright red crochet heart, ideal for anniversaries, Valentine’s Day, or heartfelt décor.',
+          details: {
+            Dimensions: '12 cm width',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'pink-heart': {
+          id: 'pink-heart',
+          title: 'Blush Heart',
+          price: 250,
+          images: ['images/pink heart.jpeg'],
+          description:
+            'Sweet pink crochet heart, perfect for gifting to someone special or for cute room décor.',
+          details: {
+            Dimensions: '12 cm width',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'rose-aesthetics': {
+          id: 'rose-aesthetics',
+          title: 'Rose Crochet Aesthetics',
+          price: 700,
+          images: ['images/Rose Crochet Aesthetics.jpeg'],
+          description:
+            'A handcrafted crochet rose with intricate detailing, perfect for décor, photography props, or heartfelt gifts.',
+          details: {
+            Dimensions: '15 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'forever-rose': {
+          id: 'forever-rose',
+          title: 'Forever Rose',
+          price: 700,
+          images: ['images/Crochet rose forever flower.jpeg'],
+          description:
+            'A beautiful everlasting crochet rose, perfect for anniversaries, Valentine’s Day, or as a keepsake.',
+          details: {
+            Dimensions: '18 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'crochet-bookmark': {
+          id: 'crochet-bookmark',
+          title: 'Bloom Bookmark',
+          price: 250,
+
+          images: [
+            'images/Handmade Crocheted Heart Bookmark - Cute & Unique Gift for Book Lovers.jpeg',
+          ],
+          description:
+            'A charming crochet bookmark adorned with a tiny flower, adding beauty to every page you turn.',
+          details: {
+            Dimensions: '20 cm length',
+            Material: 'Cotton yarn',
+            Care: 'Hand wash cold',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'rose-bloom': {
+          id: 'rose-bloom',
+          title: 'Classic Crochet Rose',
+          price: 1500,
+          images: ['images/crochet rose 🌹.jpeg'],
+          description:
+            'A lovely handcrafted crochet rose, adding a romantic touch to your home décor or gifts.',
+          details: {
+            Dimensions: '15 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+        'flower-garland': {
+          id: 'flower-garland',
+          title: 'Floral Garland',
+          price: 600,
+          images: ['images/Crochet Flower Garland _ Free Crochet Pattern.jpeg'],
+          description:
+            'A beautiful handmade crochet flower garland to decorate your walls, parties, or nursery with charm.',
+          details: {
+            Dimensions: '2 meters length',
+            Material: 'Cotton yarn',
+            Care: 'Dust with soft cloth',
+            Shipping: 'Ships in 3-5 business days',
+          },
+        },
+        'single-rose': {
+          id: 'single-rose',
+          title: 'Single Stem Crochet Rose',
+          price: 800,
+          images: ['images/Crochet rose.jpeg'],
+          description:
+            'A single handcrafted crochet rose, perfect for adding a subtle, elegant touch to any space.',
+          details: {
+            Dimensions: '18 cm height',
+            Material: 'Cotton yarn',
+            Care: 'Spot clean only',
+            Shipping: 'Ships in 2-4 business days',
+          },
+        },
+      };
+
+      function getQueryParam(name) {
+        const url = new URL(location.href);
+        return url.searchParams.get(name);
+      }
+
+      function buildProductPage(product) {
+        const container = document.getElementById('productContainer');
+        container.innerHTML = `
+        <div class="product-page">
+          <section class="gallery">
+            <img id="heroImg" class="hero-img" src="${
+              product.images[0]
+            }" alt="${product.title}">
+            <div class="thumb-row" id="thumbRow">
+              ${product.images
+                .map(
+                  (src, i) =>
+                    `<img src="${src}" data-src="${src}" class="${
+                      i === 0 ? 'active' : ''
+                    }" alt="thumb ${i + 1}">`
+                )
+                .join('')}
+            </div>
+          </section>
+
+          <aside class="product-aside">
+            <h2 style="margin:0;font-family:var(--serif);color:var(--mehroon)">${
+              product.title
+            }</h2>
+            <div class="price-big">Rs. ${product.price}</div>
+
+            <p class="meta-list">${product.description}</p>
+
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn" id="orderBtn" href="#">Order / WhatsApp</a>
+              <a class="btn" style="background:#fff;color:var(--mehroon);box-shadow:none;border:1px solid rgba(0,0,0,0.05)" id="backBtn">Back to Collection</a>
+            </div>
+
+            <div class="accordion" id="accordion">
+              ${Object.keys(product.details)
+                .map(
+                  (k, i) => `
+                <div class="acc-item ${i === 0 ? 'open' : ''}">
+                  <div class="acc-header">${k} <span class="chev">${
+                    i === 0 ? '−' : '+'
+                  }</span></div>
+                  <div class="acc-body">${product.details[k]}</div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </aside>
+        </div>
+
+        <section style="margin-top:18px; animation: fadeInUp 0.7s ease forwards;">
+          <h3 style="font-family:var(--serif); color:var(--mehroon); margin-bottom:8px;">More from this collection</h3>
+          <div id="moreRow" style="display:flex;gap:12px;flex-wrap:wrap;"></div>
+        </section>
+      `;
+
+        const hero = document.getElementById('heroImg');
+        document.querySelectorAll('#thumbRow img').forEach((img) => {
+          img.addEventListener('click', () => {
+            document
+              .querySelectorAll('#thumbRow img')
+              .forEach((i) => i.classList.remove('active'));
+            img.classList.add('active');
+            hero.style.opacity = 0;
+            setTimeout(() => {
+              hero.src = img.dataset.src;
+              hero.style.opacity = 1;
+            }, 150);
+          });
+        });
+
+        document.getElementById('orderBtn').addEventListener('click', (e) => {
+          e.preventDefault();
+          const msg = encodeURIComponent(
+            `Hi! I want to order "${product.title}" (ID: ${product.img}). Please let me know availability and price.`
+          );
+          // Updated number: 923314773939
+          window.open(`https://wa.me/923314773939?text=${msg}`, '_blank');
+        });
+
+        document
+          .getElementById('backBtn')
+          .addEventListener('click', () => (location.href = 'spread2.html'));
+
+        document.querySelectorAll('.acc-item .acc-header').forEach((header) => {
+          header.addEventListener('click', () => {
+            const item = header.parentElement;
+            const open = item.classList.contains('open');
+            document.querySelectorAll('.acc-item').forEach((i) => {
+              i.classList.remove('open');
+              i.querySelector('.chev').textContent = '+';
+            });
+            if (!open) {
+              item.classList.add('open');
+              item.querySelector('.chev').textContent = '−';
+            }
+          });
+        });
+
+        const moreRow = document.getElementById('moreRow');
+        Object.values(productData)
+          .filter((p) => p.id !== product.id)
+          .slice(0, 3)
+          .forEach((p) => {
+            const el = document.createElement('div');
+            el.style.width = '180px';
+            el.style.background = 'var(--paper)';
+            el.style.padding = '10px';
+            el.style.borderRadius = '8px';
+            el.style.boxShadow = '0 6px 16px rgba(0,0,0,0.04)';
+            el.innerHTML = `
+          <img src="${p.images[0]}" style="width:100%;height:110px;object-fit:cover;border-radius:6px">
+          <div style="margin-top:8px">
+            <div style="font-weight:700;color:var(--mehroon)">${p.title}</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Rs.${p.price}</div>
+            <div style="margin-top:8px"><button class="btn small-view" data-id="${p.id}">View</button></div>
+          </div>
+        `;
+            moreRow.appendChild(el);
+          });
+
+        moreRow.addEventListener('click', (e) => {
+          const btn = e.target.closest('.small-view');
+          if (!btn) return;
+          const id = btn.dataset.id;
+          location.href = `product.html?id=${encodeURIComponent(id)}`;
+        });
+
+        document.getElementById(
+          'pageMeta'
+        ).textContent = `Product • ${product.title}`;
+      }
+
+      const pid = getQueryParam('id');
+      if (!pid || !productData[pid]) {
+        const first = Object.values(productData)[0];
+        history.replaceState(null, '', `product.html?id=${first.id}`);
+        buildProductPage(first);
+      } else {
+        buildProductPage(productData[pid]);
+      }
+    </script>
+  </body>
+</html>
